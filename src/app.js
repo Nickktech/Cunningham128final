@@ -33,7 +33,8 @@ async function loadItems() {
 async function addItem() {
   const input = document.getElementById("title-input");
   const title = input.value;
-  const locationInput = document.getElementById("location-input");
+  
+  const locationInput = document.getElementById("boss-location-input");
   const bosslocation = locationInput.value;
 
   if (title === "" || bosslocation === "") {
@@ -47,7 +48,7 @@ async function addItem() {
   });
 
   input.value = ""; 
-  bosslocation.value = "";
+  locationInput.value = "";
   loadItems();
 }
 
