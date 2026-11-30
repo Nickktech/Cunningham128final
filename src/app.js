@@ -47,7 +47,7 @@ async function addItem() {
   });
 
   input.value = ""; 
-  locationInput.value = "";
+  bosslocation.value = "";
   loadItems();
 }
 
