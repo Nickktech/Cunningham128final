@@ -20,7 +20,7 @@ async function loadItems() {
     list.innerHTML += `
       <li>
       <span class="boss-name">${item.title}</span>
-      <span class="boss-location">${item.location}</span>
+      <span class="bosslocation">${item.BossLocation}</span>
       <button onclick="editItem(${item.id})">Edit</button>
       <button onclick="deleteItem(${item.id})">Delete</button>
       </li>
@@ -33,8 +33,8 @@ async function loadItems() {
 async function addItem() {
   const input = document.getElementById("title-input");
   const title = input.value;
-  const locationInput = document.getElementById("location-input");
-  const location = locationInput.value;
+  const bossLocation = document.getElementById("boss-location-input");
+  const location = bossLocation.value;
 
   if (title === "" || location === "") {
     alert("Please fill in all fields!");
@@ -47,7 +47,7 @@ async function addItem() {
   });
 
   input.value = "";
-  locationInput.value = ""; 
+  bossLocation.value = ""; 
   loadItems();
 }
 
@@ -57,8 +57,8 @@ async function editItem(id) {
   const newTitle = prompt("Enter the new boss name:");
   const newLocation = prompt("Enter the new boss location:");
 
-  if (newTitle === null || newTitle === "" ||
-      newLocation === null || newLocation === "") {
+  if (newTitle === null || newTitle === "" 
+    || newLocation === null || newLocation === "") {
     return;
   }
 
