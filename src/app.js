@@ -65,7 +65,7 @@ async function editItem(id) {
 
   await fetch("/api/update-item", {
     method: "POST",
-    body: JSON.stringify({ id: id, title: newTitle, location: newLocation }),
+    body: JSON.stringify({ id: id, title: newTitle, bosslocation: newLocation }),
   });
   loadItems();
 }
