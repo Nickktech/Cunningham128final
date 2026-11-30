@@ -20,7 +20,7 @@ async function loadItems() {
     list.innerHTML += `
       <li>
       <span class="boss-name">${item.title}</span>
-      <span class="boss-location">${item.location}</span>
+      <span class="boss-location">${item.bosslocation}</span>
       <button onclick="editItem(${item.id})">Edit</button>
       <button onclick="deleteItem(${item.id})">Delete</button>
       </li>
@@ -34,20 +34,20 @@ async function addItem() {
   const input = document.getElementById("title-input");
   const title = input.value;
   const locationInput = document.getElementById("location-input");
-  const location = locationInput.value;
+  const bosslocation = locationInput.value;
 
-  if (title === "" || location === "") {
+  if (title === "" || bosslocation === "") {
     alert("Please fill in all fields!");
     return;
   }
 
   await fetch("/api/add-item", {
     method: "POST",
-    body: JSON.stringify({ title: title, location: location }),
+    body: JSON.stringify({ title: title, bosslocation: bosslocation }),
   });
 
-  input.value = "";
-  locationInput.value = ""; 
+  input.value = ""; 
+  locationInput.value = "";
   loadItems();
 }
 
